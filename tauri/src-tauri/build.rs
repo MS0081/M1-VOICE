@@ -27,6 +27,13 @@ fn main() {
         }
     }
 
+    // The local traditional-icon build does not package an asset catalog.
+    println!("cargo:rerun-if-env-changed=M1_TRADITIONAL_ICON");
+    if std::env::var("M1_TRADITIONAL_ICON").as_deref() == Ok("1") {
+        tauri_build::build();
+        return;
+    }
+
     let project_root = env!("CARGO_MANIFEST_DIR");
     let gen_dir = format!("{}/gen", project_root);
     std::fs::create_dir_all(&gen_dir).expect("Failed to create gen directory");

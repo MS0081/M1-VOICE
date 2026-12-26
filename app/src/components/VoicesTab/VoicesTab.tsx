@@ -120,7 +120,7 @@ export function VoicesTab() {
                 placeholder={t('voicesTab.searchPlaceholder')}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="h-10 pl-8 text-sm rounded-full focus-visible:ring-0 focus-visible:ring-offset-0"
+                className="h-10 pl-8 text-sm rounded-lg focus-visible:ring-0 focus-visible:ring-offset-0"
               />
             </div>
             <Button onClick={() => setDialogOpen(true)}>

@@ -86,7 +86,7 @@ function RootLayout() {
           className="flex-1 overflow-hidden flex flex-col transition-[margin] duration-200"
           style={{ marginLeft: 'var(--sidebar-width)' }}
         >
-          <div className="container mx-auto px-8 max-w-[1800px] h-full overflow-hidden flex flex-col">
+          <div className="container mx-auto px-4 lg:px-6 max-w-[1800px] h-full overflow-hidden flex flex-col">
             <ServerDownBanner />
             <PageReadinessBanner />
             <div className="flex min-h-0 flex-1 flex-col">

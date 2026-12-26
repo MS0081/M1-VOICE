@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { useUIStore } from '@/stores/uiStore';
 
 /** Windows at least this wide show the labelled sidebar until the user picks. */
-export const NAV_LABELS_AUTO_MIN_WIDTH = 1280;
+export const NAV_LABELS_AUTO_MIN_WIDTH = 1000;
 
-export const RAIL_WIDTH = '5rem';
+export const RAIL_WIDTH = '72px';
 export const LABELLED_SIDEBAR_WIDTH = '200px';
 
 function isWideWindow() {

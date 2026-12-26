@@ -65,7 +65,7 @@
     "models": "模型",
     "settings": "设置",
     "updateBadge": "更新",
-    "dubbing": "Dubbing",
+    "dubbing": "配音",
     "preview": "预览版",
     "home": "首页",
     "label": "主导航",
@@ -1779,7 +1779,7 @@
     }
   },
   "dubbing": {
-    "title": "Dubbing",
+    "title": "配音",
     "newDub": "New dub",
     "searchPlaceholder": "Search dubs…",
     "noMatches": "No dubs match your search.",

@@ -65,7 +65,7 @@ function TaskCard({
     <>
       <span
         className={cn(
-          'flex shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent transition-colors group-hover:bg-accent/15',
+          'flex shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent transition-colors group-hover:bg-accent/15',
           large ? 'h-11 w-11' : 'h-9 w-9',
         )}
       >

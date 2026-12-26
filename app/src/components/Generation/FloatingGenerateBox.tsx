@@ -469,8 +469,8 @@ export function FloatingGenerateBox({
         'fixed',
         isStoriesRoute
           ? // Aligned with StoryContent: sidebar + list width + gap (tab bleeds with -mx-8)
-            'left-[calc(var(--sidebar-width,5rem)+360px+1.5rem)] right-8'
-          : 'left-[calc(var(--sidebar-width,5rem)+2rem)] right-8 lg:right-auto lg:w-[calc((100%-var(--sidebar-width,5rem)-4rem)/2-1rem)]',
+            'left-[calc(var(--sidebar-width,72px)+360px+1.5rem)] right-8'
+          : 'left-[calc(var(--sidebar-width,72px)+2rem)] right-8 lg:right-auto lg:w-[calc((100%-var(--sidebar-width,72px)-4rem)/2-1rem)]',
       )}
       style={{
         // On stories route: offset by track editor height when visible
@@ -793,7 +793,7 @@ export function FloatingGenerateBox({
                                 ? t('generation.instruct.placeholderOmnivoice')
                                 : t('generation.instruct.placeholder')
                             }
-                            className="resize-none bg-transparent border border-accent/20 focus-visible:ring-1 focus-visible:ring-accent/40 rounded-2xl text-sm placeholder:text-muted-foreground/60 w-full px-3 py-2"
+                            className="resize-none bg-transparent border border-accent/20 focus-visible:ring-1 focus-visible:ring-accent/40 rounded-xl text-sm placeholder:text-muted-foreground/60 w-full px-3 py-2"
                             style={{ minHeight: '60px', maxHeight: '160px' }}
                             maxLength={500}
                           />
@@ -841,7 +841,7 @@ export function FloatingGenerateBox({
                         value={selectedProfileId || ''}
                         onValueChange={(value) => setSelectedProfileId(value || null)}
                       >
-                        <SelectTrigger className="h-8 text-xs bg-card border-border rounded-full hover:bg-background/50 transition-all w-full">
+                        <SelectTrigger className="h-8 text-xs bg-card border-border rounded-lg hover:bg-muted/50 transition-all w-full">
                           <SelectValue placeholder={t('generation.voiceSelector.placeholder')} />
                         </SelectTrigger>
                         <SelectContent side="top">
@@ -869,7 +869,7 @@ export function FloatingGenerateBox({
                         <FormItem className="flex-1 space-y-0">
                           <Select onValueChange={field.onChange} value={field.value}>
                             <FormControl>
-                              <SelectTrigger className="h-8 text-xs bg-card border-border rounded-full hover:bg-background/50 transition-all">
+                              <SelectTrigger className="h-8 text-xs bg-card border-border rounded-lg hover:bg-muted/50 transition-all">
                                 <SelectValue />
                               </SelectTrigger>
                             </FormControl>
@@ -906,7 +906,7 @@ export function FloatingGenerateBox({
                         setSelectedPresetId(value === 'none' ? null : value)
                       }
                     >
-                      <SelectTrigger className="h-8 text-xs bg-card border-border rounded-full hover:bg-background/50 transition-all">
+                      <SelectTrigger className="h-8 text-xs bg-card border-border rounded-lg hover:bg-muted/50 transition-all">
                         <SelectValue placeholder={t('generation.effects.none')} />
                       </SelectTrigger>
                       <SelectContent side="top">

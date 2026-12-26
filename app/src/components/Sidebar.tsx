@@ -87,16 +87,6 @@ export const NAV_ITEMS: NavItem[] = [
     path: '/settings',
     icon: Settings,
     labelKey: 'nav.settings',
-    subPages: [
-      { id: 'general', labelKey: 'settings.tabs.general', to: '/settings' },
-      { id: 'generation', labelKey: 'settings.tabs.generation', to: '/settings/generation' },
-      { id: 'captures', labelKey: 'settings.tabs.captures', to: '/settings/captures' },
-      { id: 'mcp', labelKey: 'settings.tabs.mcp', to: '/settings/mcp' },
-      { id: 'gpu', labelKey: 'settings.tabs.gpu', to: '/settings/gpu', tauriOnly: true },
-      { id: 'logs', labelKey: 'settings.tabs.logs', to: '/settings/logs', tauriOnly: true },
-      { id: 'changelog', labelKey: 'settings.tabs.changelog', to: '/settings/changelog' },
-      { id: 'about', labelKey: 'settings.tabs.about', to: '/settings/about' },
-    ],
   },
 ];
 
@@ -105,12 +95,10 @@ const VIEWPORT_MARGIN_PX = 8;
 
 function RailItem({
   item,
-  index,
   labelled,
   isActive,
 }: {
   item: NavItem;
-  index: number;
   labelled: boolean;
   isActive: boolean;
 }) {
@@ -178,7 +166,6 @@ function RailItem({
     };
   }, [showFlyout]);
 
-  const accentOpacity = Math.max(0.08, 0.5 - index * 0.07);
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: the wrapper only tracks hover and focus for the flyout; the link and sub-page controls inside are the interactive elements
@@ -207,10 +194,10 @@ function RailItem({
         className={cn(
           'relative flex items-center transition-all duration-200 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring',
           labelled
-            ? 'h-10 w-full gap-3 rounded-xl px-3.5 text-sm font-medium'
-            : 'h-12 w-12 justify-center rounded-full',
+            ? 'h-9 w-full gap-3 rounded-xl px-3 text-sm font-medium'
+            : 'h-12 w-12 justify-center rounded-xl',
           isActive
-            ? 'bg-white/[0.07] text-foreground shadow-lg backdrop-blur-sm border border-white/[0.08]'
+            ? 'bg-muted text-foreground dark:bg-white/10 border border-transparent'
             : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground border border-transparent',
         )}
         aria-label={labelled ? undefined : label}
@@ -219,17 +206,7 @@ function RailItem({
         data-nav-item={item.id}
       >
         {isActive && (
-          <div
-            className={cn(
-              'absolute inset-0 pointer-events-none',
-              labelled ? 'rounded-xl' : 'rounded-full',
-            )}
-            style={{
-              maskImage: 'linear-gradient(to bottom, black, transparent 60%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, black, transparent 60%)',
-              border: `1px solid hsl(var(--accent) / ${accentOpacity})`,
-            }}
-          />
+          <span aria-hidden className="absolute left-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-r-full bg-pink-500" />
         )}
         <Icon className="h-5 w-5 shrink-0 relative z-10" />
         {labelled && (
@@ -315,7 +292,7 @@ export function Sidebar({ isMacOS, labelled }: SidebarProps) {
     <nav
       aria-label={t('nav.label')}
       className={cn(
-        'fixed left-0 top-0 z-40 h-full bg-sidebar border-r border-border flex flex-col py-6 gap-6 transition-[width] duration-200',
+        'fixed left-0 top-0 z-40 h-full bg-sidebar border-r border-border flex flex-col py-4 gap-4 transition-[width] duration-200',
         labelled ? 'items-stretch px-3' : 'items-center',
         isMacOS && 'pt-14',
       )}
@@ -338,20 +315,19 @@ export function Sidebar({ isMacOS, labelled }: SidebarProps) {
             labelled ? 'w-10 h-10' : 'w-12 h-12',
           )}
         />
-        {labelled && <span className="text-base font-semibold tracking-tight">Voicebox</span>}
+        {labelled && <span className="text-[13px] font-bold leading-tight">M1-VOICE</span>}
       </Link>
 
       <div
         className={cn(
           'flex min-h-0 flex-col overflow-y-auto overflow-x-hidden py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
-          labelled ? 'gap-1 -mx-3 px-3' : 'gap-3 px-4',
+          labelled ? 'gap-2 -mx-3 px-3' : 'gap-2 px-3',
         )}
       >
-        {NAV_ITEMS.map((item, index) => (
+        {NAV_ITEMS.map((item) => (
           <RailItem
             key={item.id}
             item={item}
-            index={index}
             labelled={labelled}
             isActive={!!matchRoute({ to: item.path, fuzzy: !item.exact })}
           />

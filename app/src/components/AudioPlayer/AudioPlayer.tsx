@@ -533,8 +533,8 @@ export function AudioPlayer() {
   }
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 border-t bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60 z-50">
-      <div className="container mx-auto px-4 py-3 max-w-7xl">
+    <div className="fixed bottom-0 left-0 right-0 border-t border-border bg-card z-50">
+      <div className="mx-auto px-4 py-3 max-w-[1800px]">
         <div className="flex items-center gap-4">
           {/* Play/Pause Button */}
           <Button
@@ -542,7 +542,7 @@ export function AudioPlayer() {
             size="icon"
             onClick={handlePlayPause}
             disabled={isLoading || duration === 0}
-            className={`shrink-0 -mt-2 ${isPlaying ? 'bg-accent text-accent-foreground' : ''}`}
+            className="shrink-0 rounded-full bg-foreground text-background hover:bg-foreground/90 hover:text-background"
             title={duration === 0 && !isLoading ? 'Audio not loaded' : ''}
             aria-label={
               duration === 0 && !isLoading ? 'Audio not loaded' : isPlaying ? 'Pause' : 'Play'
@@ -583,7 +583,7 @@ export function AudioPlayer() {
             variant="ghost"
             size="icon"
             onClick={toggleLoop}
-            className={isLooping ? 'bg-accent text-accent-foreground' : ''}
+            className={isLooping ? 'text-accent hover:bg-muted hover:text-accent' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}
             title="Toggle loop"
             aria-label={isLooping ? 'Stop looping' : 'Loop'}
           >
